@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KrupSolution</title>
+
+<style>
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #ffffff;
+    color: #1e293b;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    z-index: 1000;
+    transition: 0.3s;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 100px 10% 50px;
+    background: #f8fafc;
+    box-sizing: border-box;
+}
+
+.hero-text {
+    max-width: 500px;
+    animation: fadeUp 1s ease;
+}
+
+.hero img {
+    width: 380px;
+    border-radius: 10px;
+    animation: fadeUp 1.2s ease;
+}
+
+/* ANIMAÇÕES */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.fade.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* BOTÃO */
+.btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #0ea5e9;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    background: #0284c7;
+}
+
+/* SEÇÕES */
+section {
+    padding: 60px 10%;
+}
+
+h2 {
+    color: #0ea5e9;
+}
+
+/* CARDS */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.price {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+/* CONTATO */
+.contato {
+    background: #f1f5f9;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #f1f5f9;
+}
+
+</style>
+
+<script>
+function irContato(servico) {
+    const numero = "5541988860181";
+    const msg = "Olá, tenho interesse no serviço de " + servico;
+    window.open("https://wa.me/" + numero + "?text=" + encodeURIComponent(msg), "_blank");
+
+    document.getElementById("contato").scrollIntoView({ behavior: "smooth" });
+}
+
+/* ANIMAÇÃO AO SCROLL */
+window.addEventListener("scroll", () => {
+    const elements = document.querySelectorAll(".fade");
+    elements.forEach(el => {
+        const position = el.getBoundingClientRect().top;
+        if (position < window.innerHeight - 100) {
+            el.classList.add("show");
+        }
+    });
+});
+</script>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <strong>KrupSolution</strong>
+    <div>
+        <a href="#servicos">Serviços</a>
+        <a href="#contato">Contato</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-text">
+        <h1>Soluções em TI para empresas e atendimento domiciliar</h1>
+        <p>Suporte técnico e segurança para manter sua operação estável e segura.</p>
+        <a class="btn" href="#servicos">Ver Serviços</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800">
+</div>
+
+<!-- SERVIÇOS -->
+<section id="servicos" class="fade">
+    <h2>Serviços</h2>
+
+    <p style="max-width:700px;">
+        Suporte técnico empresarial focado em garantir estabilidade, segurança e continuidade das operações.
+        Atuação em resolução de incidentes, suporte a usuários, ambientes corporativos e sistemas críticos.
+    </p>
+
+    <div class="grid">
+
+        <div class="card" onclick="irContato('Suporte Técnico Empresarial')">
+            <img src="https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?w=400">
+            <div class="card-content">
+                <h3>Suporte Técnico</h3>
+                <p>Atendimento corporativo com foco em resolução rápida de problemas e estabilidade do ambiente.</p>
+                <p class="price">A partir de R$ 150</p>
+            </div>
+        </div>
+
+        <div class="card" onclick="irContato('Serviços Remotos')">
+            <img src="https://images.unsplash.com/photo-1556155092-490a1ba16284?w=400">
+            <div class="card-content">
+                <h3>Serviços Remotos</h3>
+                <p>Suporte remoto para acessos, configurações, erros de sistema e atendimento imediato.</p>
+                <p class="price">A partir de R$ 150</p>
+            </div>
+        </div>
+
+        <div class="card" onclick="irContato('Manutenções')">
+            <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=400">
+            <div class="card-content">
+                <h3>Manutenções</h3>
+                <p>Manutenção preventiva e corretiva de computadores para melhor desempenho e segurança.</p>
+                <p class="price">A partir de R$ 150</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="fade">
+    <h2>Contato</h2>
+
+    <div class="contato">
+        <p>Email: suporte@krupsolution.com.br</p>
+        <p>WhatsApp: (41) 98886-0181</p>
+
+        <a class="btn" href="https://wa.me/5541988860181" target="_blank">
+            Falar no WhatsApp
+        </a>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 KrupSolution</p>
+</footer>
+
+</body>
+</html>
